@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="app" aria-busy="true">
+  <header class="masthead">
+    <div class="sweep" aria-hidden="true"><i></i></div>
+    <div class="masthead-text">
+      <p class="kicker">Token Radar &middot; radar-2-vector model</p>
+      <h1>Which pre-token protocol is worth farming next?</h1>
+      <p class="lede">Every protocol that records no token, ranked by what its token would be worth if the protocol's record stayed as it is. Implied value is this radar's own claim, never a promise — and never a prediction of whether or when a token is issued.</p>
+    </div>
+    <dl class="masthead-stats" id="masthead-stats"></dl>
+  </header>
+
+  <section class="model-strip" aria-label="How implied value is computed">
+    <h2>How the number is built</h2>
+    <p class="formula">implied = TVL &times; category multiple &times; (1 + 0.6 &times; clamp(7d change, &minus;50, +150) / 100) &times; (0.6 + 0.4 &times; min(age, 1095) / 1095) &times; (1 + 0.03 &times; extra chains)</p>
+    <p class="model-note">One function scores every row. No protocol name is special-cased. Wrapped, staked and bridged products of tokens that already trade are set aside, not ranked as launches of their own.</p>
+  </section>
+
+  <section class="controls" aria-label="Filter the board">
+    <div class="field grow">
+      <label for="q">Search</label>
+      <input id="q" type="search" placeholder="Name, slug, category or chain" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category"></select>
+    </div>
+    <div class="field">
+      <label for="chain">Chain</label>
+      <select id="chain"></select>
+    </div>
+    <div class="field">
+      <label for="min-tvl">Min TVL</label>
+      <select id="min-tvl">
+        <option value="0">Any TVL</option>
+        <option value="50000000">$50M and up</option>
+        <option value="100000000">$100M and up</option>
+        <option value="500000000">$500M and up</option>
+      </select>
+    </div>
+    <div class="field check">
+      <label><input id="watchlist-only" type="checkbox"> Watchlist only</label>
+    </div>
+    <div class="field">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7-day growth</option>
+        <option value="age">Age with no token</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Token status">
+      <button type="button" id="tab-board" role="tab" aria-selected="true">Pre-token board</button>
+      <button type="button" id="tab-setaside" role="tab" aria-selected="false">Set aside</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section id="detail" class="detail" hidden></section>
+  <section id="board-wrap" class="panel"></section>
+
+  <footer class="foot">
+    <p id="source-line"></p>
+    <p>A protocol on this board <strong>records no token</strong> in the snapshot — that is DefiLlama's record, not proof it has none. Farm plans are this radar's own reading of the snapshot's category, chains, TVL and age. Never pay to claim an airdrop; claim only from a link the protocol itself publishes.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
